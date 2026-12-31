@@ -1,6 +1,21 @@
-# Projeto 1
+# Mundo Pet
 
-Projeto de teste com Next.js, TypeScript e Tailwind CSS. A página inicial é uma landing page simples da petshop fictícia Mundo Pet.
+Landing page institucional de uma petshop fictícia, feita com Next.js, TypeScript e Tailwind CSS. É um projeto de teste: apresenta os serviços da loja e leva o visitante a agendar pelo WhatsApp.
+
+O site tem uma única página estática, responsiva e em português. Não há backend, banco de dados, login nem formulários.
+
+## Seções da página
+
+| Seção | Conteúdo | Arquivo em `components/` |
+| --- | --- | --- |
+| Cabeçalho | Nome da loja e navegação por âncoras, fixo no topo | `site-header.tsx` |
+| Início | Chamada principal e botão do WhatsApp | `hero-section.tsx` |
+| Serviços | Banho e tosa, veterinário, hotel e loja | `services-section.tsx` |
+| Diferenciais | Motivos para escolher a loja | `features-section.tsx` |
+| Contato | Endereço, horário, telefone e botão do WhatsApp | `contact-section.tsx` |
+| Rodapé | Nome e slogan | `site-footer.tsx` |
+
+Todos os componentes são Server Components.
 
 ## Stack
 
@@ -12,19 +27,24 @@ Projeto de teste com Next.js, TypeScript e Tailwind CSS. A página inicial é um
 
 ## Como rodar
 
-Requer Node.js 20.9 ou superior e npm.
+Requer npm e Node.js 20.19+, 22.13+ ou 24+.
 
 ```bash
+git clone git@github.com:Werberty/projeto_cc.git
+cd projeto_cc
 npm install
-cp .env.example .env.local
 npm run dev
 ```
 
 Abra [http://localhost:3000](http://localhost:3000). A página inicial fica em `app/page.tsx`, que reúne as seções de `components/`, e é atualizada automaticamente ao salvar.
 
-O nome, o endereço, o horário, o telefone e o link do WhatsApp ficam em `lib/site-config.ts`. Os dados de contato são fictícios: troque-os antes de publicar.
+O projeto ainda não usa nenhuma variável de ambiente; o `.env.example` é só um modelo. Ao criar variáveis, copie-o para `.env.local` e use o prefixo `NEXT_PUBLIC_` apenas para valores que podem ser expostos no navegador.
 
-O projeto ainda não usa nenhuma variável de ambiente; o `.env.example` é só um modelo. Ao criar variáveis, use o prefixo `NEXT_PUBLIC_` apenas para valores que podem ser expostos no navegador.
+## Como personalizar
+
+- **Dados da loja:** nome, descrição, endereço, horário, telefone e WhatsApp ficam em `lib/site-config.ts`. Os dados de contato são fictícios: troque-os antes de publicar.
+- **Serviços e diferenciais:** edite as listas no início de `services-section.tsx` e `features-section.tsx`.
+- **Cores:** altere os tokens em `app/globals.css`.
 
 ## Scripts
 
@@ -43,12 +63,16 @@ Ainda não há testes automatizados configurados.
 ```text
 app/             Rotas, layout e estilos globais
 actions/         Server Actions (vazia)
-components/      Componentes de feature
+components/      Seções da página e botão do WhatsApp
   ui/            Primitivos reutilizáveis (vazia)
 lib/             Helpers, clients e configurações
 types/           Tipos globais e schemas compartilhados (vazia)
 public/          Arquivos estáticos (vazia)
+.agents/skills/  Skills para agentes de IA, com links em .claude/skills/
+.claude/rules/   Regras do projeto para o Claude Code
 ```
+
+As pastas vazias já seguem a organização prevista em `CLAUDE.md` para quando o projeto crescer.
 
 Os imports podem usar o alias `@/`, que aponta para a raiz do projeto.
 
